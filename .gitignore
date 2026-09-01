@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.db
+node_modules/
+.npm-cache/
+.pip-cache/
+.tmp/
+.next/
+coverage/
+dist/
+uploads/
+work/

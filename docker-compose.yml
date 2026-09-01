@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: devinsight
+      POSTGRES_USER: devinsight
+      POSTGRES_PASSWORD: change-me-local-only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devinsight"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://devinsight:change-me-local-only@postgres:5432/devinsight
+      DEVINSIGHT_ALLOWED_ORIGINS: http://localhost:13002
+    depends_on:
+      postgres: { condition: service_healthy }
+    ports: ["18082:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  web:
+    build:
+      context: ./frontend
+      args: { NEXT_PUBLIC_API_URL: "http://localhost:18082" }
+    depends_on:
+      api: { condition: service_healthy }
+    ports: ["13002:3000"]
+volumes:
+  postgres-data:
