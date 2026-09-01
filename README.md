@@ -48,4 +48,4 @@ docs/               Architecture, threat model, and demo runbook
 
 ## Verification status
 
-The final local evidence table is recorded in [VERIFICATION.md](VERIFICATION.md). It distinguishes observed results from configured or not-run checks. No remote repository has been created and nothing has been pushed.
+The final local evidence table is recorded in [VERIFICATION.md](VERIFICATION.md). It distinguishes observed results from configured or not-run checks. The target GitHub repository currently contains only its placeholder README; this verified source commit has not yet been pushed.

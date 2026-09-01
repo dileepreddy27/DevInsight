@@ -2,6 +2,11 @@
 .venv/
 __pycache__/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
 *.pyc
 *.db
 node_modules/
@@ -10,6 +15,9 @@ node_modules/
 .tmp/
 .next/
 coverage/
+*.tsbuildinfo
 dist/
 uploads/
 work/
+.DS_Store
+Thumbs.db

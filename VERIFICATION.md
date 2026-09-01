@@ -15,4 +15,4 @@ Verified locally on 2026-09-01. A configured check is not counted as verified.
 | Browser rendering | Verified | Dashboard had meaningful content, upload control, repository selector, 3 evidence cards, no error overlay, and no console errors/warnings |
 | Secret hygiene scan | Verified | Credential-pattern scan found no non-fixture private keys, GitHub tokens, AWS access keys, or OpenAI-style keys |
 | GitHub Actions | Unverified | Workflow is configured, but remote CI cannot be observed until publication |
-| Remote repository / deployment | Not run | Explicitly out of scope until user authorizes publication |
+| Verified source publication / deployment | Not run | The target GitHub repository exists with a placeholder README, but this verified source commit has not been pushed or deployed |
